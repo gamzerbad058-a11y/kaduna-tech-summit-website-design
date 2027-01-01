@@ -69,7 +69,7 @@ export function SiteHeader() {
             href="/register"
             className="hidden h-10 items-center gap-1.5 rounded-md bg-summit px-4 text-sm font-semibold text-summit-foreground transition-colors hover:bg-cobalt focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:inline-flex"
           >
-            Register Now
+            Register · 2027
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Link>
 
@@ -126,7 +126,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className="flex h-12 items-center justify-center rounded-md bg-highlight text-base font-bold text-highlight-foreground"
                 >
-                  Register Now
+                  Register · 2027
                 </Link>
               </div>
             </SheetContent>

@@ -22,11 +22,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(event.url),
   title: {
-    default: 'Kaduna Tech Summit 2027 — 25 September 2027, Kaduna, Nigeria',
-    template: '%s | Kaduna Tech Summit 2027',
+    default: 'Kaduna Tech Summit — Annual technology gathering in Nigeria',
+    template: '%s | Kaduna Tech Summit',
   },
   description:
-    "Kaduna Tech Summit 2027 brings together innovators, founders, investors, industry leaders and policymakers on 25 September 2027 in Kaduna, Nigeria, to shape Nigeria's digital future.",
+    "Kaduna Tech Summit brings founders, developers, investors and policymakers to Kaduna each year to explore technology in Nigeria.",
   keywords: [
     'Kaduna Tech Summit',
     'KTS2027',
@@ -39,14 +39,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Kaduna Tech Summit',
-    title: 'Kaduna Tech Summit 2027',
-    description: 'Connecting Talent, Technology and Opportunity. Saturday, 25 September 2027 · Kaduna, Nigeria.',
+    title: 'Kaduna Tech Summit',
+    description: 'Connecting Talent, Technology and Opportunity. An annual gathering in Kaduna, Nigeria.',
     locale: 'en_NG',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kaduna Tech Summit 2027',
-    description: 'Connecting Talent, Technology and Opportunity. 25 September 2027 · Kaduna, Nigeria.',
+    title: 'Kaduna Tech Summit',
+    description: 'Connecting Talent, Technology and Opportunity. An annual gathering in Kaduna, Nigeria.',
   },
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
