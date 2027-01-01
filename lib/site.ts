@@ -39,8 +39,10 @@ export const navigation: NavGroup[] = [
     ],
   },
   {
-    label: 'Programme',
+    label: 'Summit',
     items: [
+      { label: '2027 Edition', href: '/editions/2027', description: 'Explore the inaugural summit.' },
+      { label: 'All Editions', href: '/editions', description: 'Browse the summit by year.' },
       { label: 'Summit Agenda', href: '/agenda', description: 'The full day, session by session.' },
       { label: 'Speakers', href: '/speakers', description: 'Voices shaping the conversation.' },
       { label: 'Summit Tracks', href: '/tracks', description: 'Ten themes across the digital economy.' },

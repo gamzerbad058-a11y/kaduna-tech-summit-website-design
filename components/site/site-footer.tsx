@@ -20,7 +20,7 @@ export function SiteFooter() {
           <p className="max-w-sm text-sm leading-relaxed text-summit-foreground/75">{event.tagline}</p>
           <dl className="flex flex-col gap-3 text-sm">
             <div>
-              <dt className="text-xs tracking-widest text-turquoise uppercase">Date</dt>
+              <dt className="text-xs tracking-widest text-turquoise uppercase">Inaugural edition</dt>
               <dd>
                 {event.dateLabel} · {event.timeLabel}
               </dd>
@@ -67,7 +67,7 @@ export function SiteFooter() {
       <div className="border-t border-summit-foreground/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-xs text-summit-foreground/60 md:flex-row md:items-center md:justify-between md:px-6">
           <p>
-            © 2027 {event.name}. Organised by {event.organiser}.
+            © {new Date().getFullYear()} {event.name}. Organised by {event.organiser}.
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {legal.map((l) => (
