@@ -21,7 +21,7 @@ export function FinalCta() {
             href="/register"
             className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-summit px-6 font-bold text-summit-foreground transition-colors hover:bg-cobalt"
           >
-            Register Now
+            Attend 2027
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
           <a

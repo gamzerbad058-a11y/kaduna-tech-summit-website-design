@@ -34,7 +34,7 @@ export function Hero() {
               href="/register"
               className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-highlight px-6 text-base font-bold text-highlight-foreground transition-transform hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-highlight/40 focus-visible:outline-none"
             >
-              Register Now
+              Attend 2027
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
             <Link
