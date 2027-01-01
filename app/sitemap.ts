@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next'
-import { event, placeholderPages } from '@/lib/site'
+import { event, pages } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ['', '/editions', '/editions/2027', ...Object.keys(placeholderPages).map((p) => `/${p}`)].map((path) => ({
+  return ['', '/editions', '/editions/2027', ...Object.keys(pages).map((p) => `/${p}`)].map((path) => ({
     url: `${event.url}${path}`,
     changeFrequency: 'weekly',
   }))

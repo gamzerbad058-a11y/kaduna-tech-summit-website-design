@@ -3,6 +3,7 @@ import { Logo } from './logo'
 import { event, navigation } from '@/lib/site'
 
 const legal = [
+  { label: 'Contact', href: '/contact' },
   { label: 'Privacy Policy', href: '/privacy' },
   { label: 'Terms and Conditions', href: '/terms' },
   { label: 'Cookie Policy', href: '/cookies' },
