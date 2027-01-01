@@ -2,12 +2,13 @@
 
 import { useState } from 'react'
 import { Eyebrow } from '@/components/site/brand-motifs'
-import { tracks } from '@/lib/site'
+import type { Track } from '@/lib/data'
 import { cn } from '@/lib/utils'
 
-export function Tracks() {
+export function Tracks({ tracks }: { tracks: Track[] }) {
   const [active, setActive] = useState(0)
   const track = tracks[active]
+  if (!track) return null
 
   return (
     <section aria-labelledby="tracks-title" className="bg-muted">

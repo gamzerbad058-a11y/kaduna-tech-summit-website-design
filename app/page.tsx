@@ -7,32 +7,34 @@ import { Sponsorship } from '@/components/home/sponsorship'
 import { Faq } from '@/components/home/faq'
 import { FinalCta } from '@/components/home/final-cta'
 import { event } from '@/lib/site'
+import { getEdition, getFaqs, getTracks } from '@/lib/data'
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Event',
-  name: `${event.name} ${event.edition}`,
-  description: event.description,
-  startDate: event.startsAt,
-  endDate: event.endsAt,
-  eventStatus: 'https://schema.org/EventScheduled',
-  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-  location: {
-    '@type': 'Place',
-    name: 'Kaduna, Nigeria',
-    address: { '@type': 'PostalAddress', addressLocality: 'Kaduna', addressCountry: 'NG' },
-  },
-  organizer: { '@type': 'Organization', name: event.organiser, email: event.email },
-  url: event.url,
-}
+export default async function HomePage() {
+  const [edition, tracks, faqs] = await Promise.all([getEdition(), getTracks(), getFaqs()])
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: edition.name,
+    description: edition.description ?? event.description,
+    startDate: edition.starts_at,
+    endDate: edition.ends_at,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: {
+      '@type': 'Place',
+      name: edition.venue_confirmed && edition.venue_name ? edition.venue_name : `${edition.city}, ${edition.country}`,
+      address: { '@type': 'PostalAddress', addressLocality: edition.city, addressCountry: 'NG' },
+    },
+    organizer: { '@type': 'Organization', name: event.organiser, email: event.email },
+    url: event.url,
+  }
 
-export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <Hero />
       <Overview />
-      <Tracks />
+      <Tracks tracks={tracks} />
       <ProgrammeStatus />
       <FeatureSplit
         id="startup-title"
@@ -52,7 +54,7 @@ export default function HomePage() {
         cta={{ label: 'Plan your visit', href: '/venue' }}
         reverse
       />
-      <Faq />
+      <Faq faqs={faqs.slice(0, 6)} />
       <FinalCta />
     </>
   )

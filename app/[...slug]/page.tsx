@@ -6,8 +6,15 @@ import { placeholderPages } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string[] }> }
 
+const builtRoutes = new Set([
+  'agenda', 'speakers', 'tracks', 'become-a-speaker', 'volunteer', 'startup-pitch', 'community-partners',
+  'sponsorship', 'exhibition', 'partners', 'news', 'media-accreditation', 'faqs', 'register', 'contact',
+])
+
 export function generateStaticParams() {
-  return Object.keys(placeholderPages).map((key) => ({ slug: key.split('/') }))
+  return Object.keys(placeholderPages)
+    .filter((key) => !builtRoutes.has(key))
+    .map((key) => ({ slug: key.split('/') }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
